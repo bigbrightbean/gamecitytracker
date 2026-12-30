@@ -22,20 +22,37 @@ h1 {
 }
 .button-row {
   margin-top: 5px;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
 }
-.button-row button {
-  background-color: #3ecf5b;
+.button-row button, .button-row select {
+  box-sizing: border-box;
+  height: 46px;
+  background-color: var(--hb, #3ecf5b);
   color: white;
   border: none;
   border-radius: 15px;
-  padding: 12px 22px;
+  padding: 0 14px;
+  font-family: inherit;
   font-weight: bold;
-  font-size: 1.2em;
-  margin: 5px;
+  font-size: clamp(13px, 1.12vw, 19px);
+  white-space: nowrap;
+  margin: 5px 0;
   cursor: pointer;
-  box-shadow: 0 5px #2fa04a;
+  box-shadow: 0 5px var(--hbd, #2fa04a);
   transition: transform 0.15s;
 }
+.button-row select { padding: 0 10px; max-width: 190px; }
+.button-row select option { color: #222; background: #fff; font-weight: normal; }
+.button-row button.tool-btn { min-width: 70px; }
+.button-row button.tool-btn.armed { background: #14692a; box-shadow: 0 5px #0b3f19; }
+.button-row button.tool-btn.muted { background: #e3e6e8; color: #9aa0a6; box-shadow: 0 5px #c9cdd0; pointer-events: none; }
+.button-row button#peekBtn { background: #6c5ce7; box-shadow: 0 5px #4b3fb5; min-width: 110px; }
+.button-row button:disabled { opacity: 0.55; cursor: not-allowed; }
+@media (max-width: 1000px){ .button-row { flex-wrap: wrap; } }
 .button-row button:hover { transform: scale(1.08); }
 
 
@@ -203,7 +220,7 @@ animation:blendPulse 1s infinite;
 /* ===================================================== */
 
 body{
-background:linear-gradient(180deg,#fff8e6,#eaf6ff);
+background:linear-gradient(180deg,var(--bg1,#fff8e6),var(--bg2,#eaf6ff)) fixed;
 }
 
 #right-panel{
@@ -441,8 +458,10 @@ overflow:hidden;
 
 .tile.block.park{
 background:
+var(--pat, linear-gradient(transparent,transparent)),
 radial-gradient(circle at 25% 30%, rgba(255,255,255,0.25), transparent 50%),
-linear-gradient(145deg,#8fe08a,#5cc463);
+linear-gradient(145deg,var(--g1,#8fe08a),var(--g2,#5cc463));
+border-color:var(--gbd,rgba(255,255,255,0.95));
 }
 
 .tile.block.plaza{
@@ -465,8 +484,8 @@ position:absolute;
 inset:0;
 pointer-events:none;
 background:
-radial-gradient(circle, rgba(255,255,255,0.55) 1.2px, transparent 2px),
-radial-gradient(circle, rgba(255,240,120,0.6) 1.2px, transparent 2px);
+radial-gradient(circle, var(--sp,rgba(255,255,255,0.55)) 1.2px, transparent 2px),
+radial-gradient(circle, var(--sp,rgba(255,240,120,0.6)) 1.2px, transparent 2px);
 background-size:30px 30px, 44px 44px;
 background-position:6px 8px, 20px 26px;
 animation:roadGlitter 3.5s ease-in-out infinite;
@@ -478,7 +497,7 @@ position:relative;
 z-index:1;
 font-size:78px;
 line-height:1;
-animation:cityLights 3s ease-in-out infinite;
+animation:var(--decoanim,cityLights) 3s ease-in-out infinite;
 }
 
 /* windows flicker on and off like night lights */
@@ -491,7 +510,7 @@ animation:cityLights 3s ease-in-out infinite;
 
 /* 🌃 DARK GLITTER ROAD */
 .tile.road{
-background:linear-gradient(145deg,#454c5c,#2f3542);
+background:linear-gradient(145deg,var(--road1,#454c5c),var(--road2,#2f3542));
 overflow:hidden;
 box-shadow:inset 0 0 0 3px rgba(255,255,255,0.55);     /* white edge lines */
 }
@@ -519,7 +538,7 @@ opacity:0.6;
 position:absolute;
 z-index:1;
 pointer-events:none;
---lc:#ffc312;
+--lc:var(--lanec,#ffc312);
 }
 
 .lane.neon{ --lc:#ffffff; }
@@ -550,7 +569,7 @@ height:50%;
 .tile.side{
 border-radius:10px;
 background:
-linear-gradient(145deg,#454c5c,#2f3542) padding-box,
+linear-gradient(145deg,var(--road1,#454c5c),var(--road2,#2f3542)) padding-box,
 repeating-linear-gradient(45deg, #ff7f11 0 8px, #ffffff 8px 16px) border-box;
 border:6px solid transparent;
 box-shadow:none;
@@ -1403,4 +1422,145 @@ width:100px;
 font-size:3rem;
 }
 
+}
+
+
+/* ===================================================== */
+/* 🎨 THEME EFFECTS                                       */
+/* ===================================================== */
+
+@keyframes decoSway{ 0%,100%{transform:rotate(-10deg)} 50%{transform:rotate(10deg)} }
+@keyframes decoBob{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+@keyframes decoFloat{ 0%,100%{transform:translate(0,0)} 25%{transform:translate(6px,-8px)} 50%{transform:translate(0,-12px)} 75%{transform:translate(-6px,-6px)} }
+@keyframes decoHop{ 0%,55%,100%{transform:translateY(0)} 70%{transform:translateY(-18px) scale(1.05,0.95)} 85%{transform:translateY(0) scale(1.1,0.9)} }
+@keyframes decoJelly{ 0%,100%{transform:scale(1,1)} 30%{transform:scale(1.12,0.88)} 60%{transform:scale(0.92,1.1)} }
+@keyframes decoPulse{ 0%,100%{transform:scale(1)} 50%{transform:scale(1.14)} }
+@keyframes decoSpin{ from{transform:rotate(0)} to{transform:rotate(360deg)} }
+@keyframes decoSwing{ 0%,100%{transform:rotate(-16deg)} 50%{transform:rotate(16deg)} }
+@keyframes decoBounce{ 0%,100%{transform:translateY(0)} 40%{transform:translateY(-14px)} 55%{transform:translateY(0) scale(1.08,0.92)} }
+
+/* per-theme block effects */
+#racetrack[data-fx="drift"] .tile.block.park::before{
+background:
+radial-gradient(circle, var(--sp,#fff) 2.4px, transparent 3.4px),
+radial-gradient(circle, var(--sp,#fff) 1.8px, transparent 2.6px);
+background-size:30px 30px, 46px 46px;
+animation:driftDown 7s linear infinite;
+animation-delay:var(--td,0s);
+opacity:0.9;
+}
+@keyframes driftDown{
+from{ background-position:0 0, 10px 0; }
+to{ background-position:14px 60px, -8px 92px; }
+}
+#racetrack[data-fx="rise"] .tile.block.park::before{
+background:
+radial-gradient(circle, transparent 5px, var(--sp,#fff) 5.6px, transparent 7px),
+radial-gradient(circle, transparent 3px, var(--sp,#fff) 3.6px, transparent 5px);
+background-size:44px 44px, 60px 60px;
+animation:riseUpBg 6s linear infinite;
+animation-delay:var(--td,0s);
+opacity:0.85;
+}
+@keyframes riseUpBg{
+from{ background-position:0 0, 10px 0; }
+to{ background-position:8px -88px, -6px -120px; }
+}
+#racetrack[data-fx="shimmer"] .tile.block.park::after{
+content:"";
+position:absolute;
+inset:0;
+pointer-events:none;
+background:linear-gradient(120deg, transparent 25%, rgba(255,255,255,0.55), transparent 75%);
+transform:translateX(-120%);
+animation:blockShine 3.4s linear infinite;
+animation-delay:var(--td,0s);
+}
+@keyframes blockShine{ 0%{transform:translateX(-120%)} 35%,100%{transform:translateX(120%)} }
+#racetrack[data-fx="pulse"] .tile.block.park{
+animation:tilePulse 3s ease-in-out infinite;
+animation-delay:var(--td,0s);
+}
+@keyframes tilePulse{ 0%,100%{filter:brightness(1)} 50%{filter:brightness(1.22) saturate(1.15)} }
+
+/* themed page background: drifting emoji pattern */
+body::before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-1;
+pointer-events:none;
+background-image:var(--bgpat);
+background-size:160px 160px;
+animation:bgDrift 40s linear infinite;
+}
+@keyframes bgDrift{ to{ background-position:var(--bgmove,240px 160px); } }
+
+/* themed accent on the info boxes */
+#turnBadge{ border-color:var(--acc1,#ffc312); box-shadow:0 0 0 3px var(--acc2,#ff7f11) inset, 0 6px 16px rgba(0,0,0,0.18); }
+.sp-box{ border-color:var(--acc1,#ffc312); box-shadow:0 0 0 6px var(--acc2,#ff7f11), 0 0 30px var(--acc1,#ffc312), 0 14px 40px rgba(0,0,0,0.4); }
+#rollLabel{ border-color:var(--acc1,#ffc312); }
+
+/* ===================================================== */
+/* 🔄 FLIP BOX — tap the points box to read how to score  */
+/* ===================================================== */
+
+#legend{
+position:relative;
+padding:0;
+background:none;
+border:none;
+box-shadow:none;
+perspective:800px;
+cursor:pointer;
+}
+
+.flip-inner{
+position:relative;
+transform-style:preserve-3d;
+transition:transform 0.7s cubic-bezier(.3,1.3,.5,1);
+}
+
+#legend.flipped .flip-inner{ transform:rotateY(180deg); }
+
+.flip-front, .flip-back{
+box-sizing:border-box;
+background:white;
+border:4px solid var(--acc1,#ffc312);
+border-radius:16px;
+box-shadow:0 0 0 3px var(--acc2,#ff7f11) inset;
+backface-visibility:hidden;
+-webkit-backface-visibility:hidden;
+}
+
+.flip-front{
+position:relative;
+padding:6px 14px;
+min-width:196px;
+}
+
+.flip-back{
+position:absolute;
+inset:0;
+transform:rotateY(180deg);
+padding:5px 6px;
+font-size:14px;
+line-height:1.28;
+white-space:nowrap;
+display:flex;
+flex-direction:column;
+justify-content:center;
+background:#fffbe8;
+}
+
+.flip-back .how-title{ font-size:16px; color:#d35400; }
+.flip-back b{ color:#d35400; }
+
+.flip-hint{
+position:absolute;
+right:6px;
+bottom:2px;
+font-size:12px;
+color:#999;
+font-weight:bold;
 }
